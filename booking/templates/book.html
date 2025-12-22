@@ -1,0 +1,7 @@
+<h1>📅 Бронирование: {{ room.number }}</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>Выберите дату: <input type="date" name="date" required></p>
+    <button type="submit"> Забронировать</button>
+</form>
+<a href="{% url 'home' %}">← Назад</a>
