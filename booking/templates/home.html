@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Бронирование аудиторий</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .room {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .free {
+            background: #e8f5e9;
+        }
+
+        .busy {
+            background: #ffebee;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            margin: 5px;
+        }
+
+        nav {
+            background: #333;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        {% if user.is_authenticated %}
+        👤 {{ user.username }}
+        <a href="{% url 'my' %}">Мои брони</a>
+        <a href="{% url 'logout' %}">Выйти</a>
+        {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+        <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+
+    <h1>🎓 Бронирование аудиторий</h1>
+
+    <h2>Аудитории:</h2>
+
+    {% for room in rooms %}
+    <div class="room {% if room.is_free %}free{% else %}busy{% endif %}">
+        <h3>Аудитория {{ room.number }}</h3>
+
+        {% if room.is_free %}
+        <strong>Свободна сегодня</strong>
+        {% if user.is_authenticated %}
+        <a class="btn" href="{% url 'book' room.id %}">Забронировать</a>
+        {% else %}
+        <p><em>Войдите, чтобы забронировать</em></p>
+        {% endif %}
+        {% else %}
+        <strong>Занята сегодня</strong>
+        <p>Забронировал: {{ room.booked_by }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</body>
+
+</html>
