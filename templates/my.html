@@ -1,11 +1,13 @@
-<h1>📋 Мои бронирования</h1>
+<h1> Мои бронирования</h1>
 
-{% if bookings %}
+{% if bookings %} <!-- шаблонный тег.
+     Проверяет сущ ли переменная bookings которая передаётся из views.py:
+     Booking.objects.filter(user=request.user) -->
     {% for booking in bookings %}
     <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
         <h3>Аудитория {{ booking.room.number }}</h3>
         <p>📅 Дата: {{ booking.date }}</p>
-        <p>⏰ Создано: {{ booking.created }}</p>
+        <p> Создано: {{ booking.created }}</p>
     </div>
     {% endfor %}
 {% else %}

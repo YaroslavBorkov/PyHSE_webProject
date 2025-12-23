@@ -1,0 +1,9 @@
+<h1> Регистрация</h1>
+<form method="post"><!-- HTML-форма. данные будут отправлены на сервер 
+    через HTTP POST-запрос. -->
+    {% csrf_token %}
+    <p>Логин: <input type="text" name="username" required></p>
+    <p>Пароль: <input type="password" name="password" required></p>
+    <button type="submit">Зарегистрироваться</button>
+</form>
+<a href="{% url 'login' %}">Уже есть аккаунт? Войти</a>

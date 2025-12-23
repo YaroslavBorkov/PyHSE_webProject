@@ -1,11 +1,12 @@
 from django.shortcuts import render, redirect
+from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from .models import Room, Booking
 from datetime import date
 
 def home(request):
-    rooms = Room.objects.all()
+    rooms = Room.objects.all() #достаём все аудитории из БД
     today = date.today()
     
     for room in rooms:
@@ -14,7 +15,7 @@ def home(request):
         if today_booking:
             room.booked_by = today_booking.user.username
     
-    return render(request, 'home.html', {'rooms': rooms})
+    return render(request, 'home.html', {'rooms': rooms}) #выдаем страницу по html шаблону
 
 def register(request):
     if request.method == 'POST':
@@ -23,7 +24,7 @@ def register(request):
         user = User.objects.create_user(username=username, password=password)
         login(request, user)
         return redirect('home')
-    return render(request, 'register.html')
+    return render(request, 'register.html')#страница регистрации
 
 def user_login(request):
     if request.method == 'POST':
@@ -35,11 +36,11 @@ def user_login(request):
             login(request, user)
             return redirect('home')
     
-    return render(request, 'login.html')
+    return render(request, 'login.html') #страница входа
 
 def user_logout(request):
     logout(request)
-    return redirect('home')
+    return redirect('home') #возврат на глвную
 
 @login_required
 def book(request, room_id):
@@ -52,9 +53,9 @@ def book(request, room_id):
             Booking.objects.create(room=room, user=request.user, date=booking_date)
             return redirect('home')
     
-    return render(request, 'book.html', {'room': room})
+    return render(request, 'book.html', {'room': room}) #выводим странциу бронирования
 
 @login_required
 def my_bookings(request):
     bookings = Booking.objects.filter(user=request.user)
-    return render(request, 'my.html', {'bookings': bookings})
+    return render(request, 'my.html', {'bookings': bookings}) #выводим страницу наших бронб
